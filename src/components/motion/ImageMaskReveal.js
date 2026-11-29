@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, MOTION_CONFIG, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 export function ImageMaskReveal({
   children,
@@ -43,9 +43,9 @@ export function ImageMaskReveal({
           tl.from(
             media,
             {
-              scale: 1.06,
-              duration: duration + 0.15,
-              ease: MOTION_CONFIG.ease,
+              scale: 1.05,
+              duration: duration + 0.12,
+              ease: "power3.out",
               clearProps: "transform",
             },
             0

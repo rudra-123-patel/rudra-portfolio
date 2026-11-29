@@ -35,7 +35,10 @@ function ProjectLinks({ project }) {
           aria-label={`View ${project.title} repository on GitHub in a new tab`}
           className="group/link inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-4 py-2 font-medium text-foreground transition-colors duration-200 hover:border-accent/50 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transform-none"
         >
-          <Code2 className="h-4 w-4 text-muted" aria-hidden="true" />
+          <Code2
+            className="h-4 w-4 text-muted transition-colors duration-200 group-hover/link:text-accent"
+            aria-hidden="true"
+          />
           <span>GitHub</span>
           <ArrowUpRight
             className="h-3.5 w-3.5 text-muted transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-accent motion-reduce:transform-none"
@@ -94,7 +97,7 @@ export function ProjectsSection() {
                 >
                   <ImageMaskReveal
                     delay={0.05}
-                    className="overflow-hidden rounded-lg border border-border/80 bg-surface"
+                    className="overflow-hidden rounded-lg border border-border/80 bg-surface transition-colors duration-300 group-hover:border-accent/40"
                   >
                     <Image
                       src={project.image}
@@ -104,7 +107,7 @@ export function ProjectsSection() {
                       priority={index === 0}
                       data-mask-media
                       data-project-image
-                      className="aspect-[16/10] w-full object-cover object-top"
+                      className="aspect-[16/10] w-full object-cover object-top will-change-transform"
                     />
                   </ImageMaskReveal>
                 </div>
@@ -134,7 +137,7 @@ export function ProjectsSection() {
                   <div data-project-detail className="space-y-3">
                     <h3
                       data-project-title
-                      className="text-2xl font-semibold tracking-[-0.025em] text-foreground transition-colors duration-200 group-hover:text-accent sm:text-3xl lg:text-4xl"
+                      className="text-2xl font-semibold tracking-[-0.025em] text-foreground transition-colors duration-200 will-change-transform group-hover:text-accent sm:text-3xl lg:text-4xl"
                     >
                       {project.title}
                     </h3>
