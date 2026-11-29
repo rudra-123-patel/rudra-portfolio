@@ -17,11 +17,16 @@ const navFont = Space_Grotesk({
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeHref, setActiveHref] = useState("#home");
+  const activeHrefRef = useRef("#home");
   const navListRef = useRef(null);
   const indicatorRef = useRef(null);
   const linkRefs = useRef({});
   const scrollLockUntilRef = useRef(0);
   const hasPositionedIndicatorRef = useRef(false);
+
+  useEffect(() => {
+    activeHrefRef.current = activeHref;
+  }, [activeHref]);
 
   const syncIndicator = useCallback((href, immediate = false) => {
     const list = navListRef.current;
@@ -114,7 +119,7 @@ export function Header() {
 
     const handleResize = () => {
       scheduleUpdate();
-      syncIndicator(activeHref, true);
+      syncIndicator(activeHrefRef.current, true);
     };
 
     const handleHashChange = () => {
@@ -149,7 +154,7 @@ export function Header() {
       window.removeEventListener("hashchange", handleHashChange);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [activeHref, syncIndicator]);
+  }, [syncIndicator]);
 
   const handleNavClick = (href, closeMobile = false) => {
     scrollLockUntilRef.current = performance.now() + 700;
@@ -268,7 +273,7 @@ export function Header() {
                     <span className="flex items-center gap-3">
                       <span
                         className={`font-mono text-[11px] tabular-nums ${
-                          isActive ? "text-accent" : "text-muted/70"
+                          isActive ? "text-accent" : "text-muted"
                         }`}
                       >
                         {num}
