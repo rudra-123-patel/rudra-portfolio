@@ -3,6 +3,23 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
+const HIDE_CURSOR_SELECTOR = [
+  "[data-cursor-suppress]",
+  "[data-cursor-hide]",
+  "[data-project-row]",
+  "[data-about-entry]",
+  "[data-skill-item]",
+  "a",
+  "button",
+  "[role='button']",
+  "input",
+  "textarea",
+  "select",
+  "summary",
+  "label[for]",
+  "[tabindex]:not([tabindex='-1'])",
+].join(", ");
+
 export function CustomCursor() {
   const dotRef = useRef(null);
 
@@ -16,8 +33,9 @@ export function CustomCursor() {
         "(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)",
         () => {
           let hasMoved = false;
-          let isSuppressed = false;
-          let isInteractive = false;
+          let isHidden = true;
+          let lastX = 0;
+          let lastY = 0;
 
           gsap.set(dot, {
             xPercent: -50,
@@ -35,77 +53,74 @@ export function CustomCursor() {
             ease: "power3.out",
           });
 
-          const syncDotVisual = () => {
-            if (isSuppressed) {
-              gsap.to(dot, {
-                scale: 0,
-                opacity: 0,
-                duration: 0.16,
-                ease: "power2.out",
-                overwrite: "auto",
-              });
-              return;
-            }
+          const setDotHidden = (nextHidden) => {
+            if (nextHidden === isHidden) return;
+            isHidden = nextHidden;
 
             gsap.to(dot, {
-              scale: isInteractive ? 1.75 : 1,
-              opacity: isInteractive ? 0.85 : 1,
-              duration: 0.2,
-              ease: "power2.out",
-              overwrite: "auto",
-            });
-          };
-
-          const onMouseMove = (event) => {
-            const target = event.target instanceof Element ? event.target : null;
-            const nextSuppressed = Boolean(
-              target?.closest("[data-cursor-suppress]")
-            );
-            const nextInteractive =
-              !nextSuppressed &&
-              Boolean(target?.closest("a, button, [role='button']"));
-
-            if (!hasMoved) {
-              hasMoved = true;
-              gsap.set(dot, { x: event.clientX, y: event.clientY });
-              isSuppressed = nextSuppressed;
-              isInteractive = nextInteractive;
-              syncDotVisual();
-              return;
-            }
-
-            xTo(event.clientX);
-            yTo(event.clientY);
-
-            if (
-              nextSuppressed !== isSuppressed ||
-              nextInteractive !== isInteractive
-            ) {
-              isSuppressed = nextSuppressed;
-              isInteractive = nextInteractive;
-              syncDotVisual();
-            }
-          };
-
-          const hideCursor = () => {
-            hasMoved = false;
-            isSuppressed = false;
-            isInteractive = false;
-            gsap.to(dot, {
-              scale: 0,
-              opacity: 0,
+              scale: nextHidden ? 0 : 1,
+              opacity: nextHidden ? 0 : 1,
               duration: 0.18,
               ease: "power2.out",
               overwrite: "auto",
             });
           };
 
-          window.addEventListener("mousemove", onMouseMove, { passive: true });
+          const checkTarget = (target) => {
+            const el = target instanceof Element ? target : null;
+            return Boolean(el?.closest(HIDE_CURSOR_SELECTOR));
+          };
+
+          const onPointerMove = (event) => {
+            if (event.pointerType && event.pointerType !== "mouse") return;
+
+            lastX = event.clientX;
+            lastY = event.clientY;
+            const nextHidden = checkTarget(event.target);
+
+            if (!hasMoved) {
+              hasMoved = true;
+              gsap.set(dot, { x: lastX, y: lastY });
+              setDotHidden(nextHidden);
+              return;
+            }
+
+            xTo(lastX);
+            yTo(lastY);
+            setDotHidden(nextHidden);
+          };
+
+          const onPointerOver = (event) => {
+            if (!hasMoved) return;
+            if (event.pointerType && event.pointerType !== "mouse") return;
+            setDotHidden(checkTarget(event.target));
+          };
+
+          const onScroll = () => {
+            if (!hasMoved) return;
+            const el = document.elementFromPoint(lastX, lastY);
+            setDotHidden(checkTarget(el));
+          };
+
+          const hideCursor = () => {
+            hasMoved = false;
+            setDotHidden(true);
+          };
+
+          window.addEventListener("pointermove", onPointerMove, {
+            passive: true,
+          });
+          document.addEventListener("pointerover", onPointerOver, {
+            passive: true,
+          });
+          window.addEventListener("scroll", onScroll, { passive: true });
           document.addEventListener("mouseleave", hideCursor);
           window.addEventListener("blur", hideCursor);
 
           return () => {
-            window.removeEventListener("mousemove", onMouseMove);
+            window.removeEventListener("pointermove", onPointerMove);
+            document.removeEventListener("pointerover", onPointerOver);
+            window.removeEventListener("scroll", onScroll);
             document.removeEventListener("mouseleave", hideCursor);
             window.removeEventListener("blur", hideCursor);
             gsap.killTweensOf(dot);

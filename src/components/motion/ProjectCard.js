@@ -89,7 +89,7 @@ export function ProjectCard({ children, className = "" }) {
   );
 
   return (
-    <article ref={rowRef} className={className}>
+    <article ref={rowRef} data-project-row className={className}>
       {children}
     </article>
   );

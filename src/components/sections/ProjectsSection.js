@@ -59,9 +59,11 @@ export function ProjectsSection() {
           scroll
           className="mb-12 border-b border-border/80 pb-8 sm:mb-16"
         >
-          <p className="font-mono text-xs tracking-widest text-accent uppercase">
-            03 / Selected Work
-          </p>
+          <div className="flex items-center gap-3 font-mono text-xs tracking-widest uppercase">
+            <span className="tabular-nums text-accent">03</span>
+            <span className="h-px w-8 bg-border" aria-hidden="true" />
+            <span className="text-muted">Projects</span>
+          </div>
           <h2
             id="projects-heading"
             className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
