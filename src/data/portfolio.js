@@ -135,5 +135,5 @@ export const experienceData = [
 export const contactData = {
   heading: "Let’s connect.",
   description:
-    "If you’re looking to collaborate on a web project, discuss an opportunity, or just want to say hello, feel free to get in touch.",
+    "If you’d like to discuss job opportunities, collaborations, or interesting projects, feel free to reach out.",
 };

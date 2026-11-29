@@ -151,9 +151,9 @@ export function ContactSection() {
       className="overflow-x-clip border-t border-border/80 bg-surface/25"
     >
       <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-        <div className="max-w-4xl space-y-10 sm:space-y-12">
+        <div className="space-y-12 sm:space-y-14">
           {/* Closing Editorial Invitation */}
-          <div className="space-y-6">
+          <div className="max-w-4xl space-y-6">
             <div
               data-contact-eyebrow
               className="flex items-center gap-3 font-mono text-xs tracking-widest uppercase"
@@ -167,7 +167,7 @@ export function ContactSection() {
               <h2
                 id="contact-heading"
                 data-contact-heading
-                className="text-4xl leading-[1.04] font-semibold tracking-[-0.035em] text-foreground sm:text-5xl lg:text-6xl"
+                className="text-4xl leading-[1.02] font-semibold tracking-[-0.04em] text-foreground sm:text-6xl lg:text-7xl"
               >
                 {contactData.heading}
               </h2>
@@ -175,7 +175,7 @@ export function ContactSection() {
 
             <p
               data-contact-item
-              className="max-w-2xl text-base leading-relaxed text-muted sm:text-lg sm:leading-relaxed"
+              className="max-w-xl text-base leading-relaxed text-muted sm:text-lg sm:leading-relaxed"
             >
               {contactData.description}
             </p>
