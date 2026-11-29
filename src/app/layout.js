@@ -5,6 +5,7 @@ import { ThemeProvider, THEME_STORAGE_KEY } from "@/components/theme/ThemeProvid
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { CustomCursor } from "@/components/motion/CustomCursor";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -93,6 +94,7 @@ export default function RootLayout({ children }) {
       <body className="flex min-h-full flex-col bg-background text-foreground selection:bg-accent/25">
         <ThemeProvider>
           <JsonLd />
+          <CustomCursor />
           <Header />
           {children}
           <Footer />

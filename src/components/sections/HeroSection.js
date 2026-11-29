@@ -209,6 +209,7 @@ export function HeroSection() {
         <div className="py-5 sm:py-8">
           <h1
             ref={headingRef}
+            data-cursor-suppress="true"
             className="relative overflow-hidden text-[clamp(2.65rem,11.5vw,8.75rem)] leading-[0.88] font-semibold tracking-[-0.045em] text-foreground select-none sm:select-auto"
           >
             <span className="sr-only">{heroData.name}</span>
