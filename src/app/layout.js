@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CustomCursor } from "@/components/motion/CustomCursor";
+import { PageTransition } from "@/components/motion/PageTransition";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -90,10 +91,14 @@ export default function RootLayout({ children }) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <noscript>
+          <style>{`[data-page-loader]{display:none!important}`}</style>
+        </noscript>
       </head>
       <body className="flex min-h-full flex-col bg-background text-foreground selection:bg-accent/25">
         <ThemeProvider>
           <JsonLd />
+          <PageTransition />
           <CustomCursor />
           <Header />
           {children}

@@ -45,6 +45,10 @@ html {
   html {
     scroll-behavior: auto;
   }
+
+  [data-page-loader] {
+    display: none !important;
+  }
 }
 
 body {
