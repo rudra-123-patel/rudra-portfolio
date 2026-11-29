@@ -58,6 +58,9 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
+  verification: {
+    google: "WvQGyUtgbNW4oglVPF5tgSi8jfrYu3bmapticBdWxtY",
+  },
 };
 
 export const viewport = {
